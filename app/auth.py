@@ -77,11 +77,11 @@ def decode_access_token(token: str) -> int:
         raise jwt.InvalidTokenError("Token subject is not a user id") from None
 
 
-def _not_authenticated() -> HTTPException:
+def _not_authenticated():
     return HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Not authenticated",
-        headers={"WWW-Authenticate": "Bearer"},
+        headers={"WWW-Authenticate": "Bearer"}
     )
 
 
