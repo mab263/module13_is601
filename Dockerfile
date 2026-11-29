@@ -6,7 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends curl gcc python3-dev libssl-dev && \
+    apt-get upgrade -y && \
     rm -rf /var/lib/apt/lists/* && \
     python -m pip install --no-cache-dir --upgrade pip wheel setuptools==84.1.0 && \
     groupadd -r appgroup && \
