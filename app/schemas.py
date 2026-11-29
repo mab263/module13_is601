@@ -97,3 +97,38 @@ class LoginResponse(BaseModel):
 
     message: str
     user: UserRead
+
+class RegisterRequest(UserCreate):
+    """Registration data. The username is optional and is derived from the email if left out."""
+
+    username: Optional[str] = Field(
+        default=None, min_length=3, max_length=50, pattern=r"^[A-Za-z0-9_]+$"
+    )
+
+
+class LoginRequest(BaseModel):
+    """Login credentials: an email or a username, plus the password."""
+
+    email: Optional[EmailStr] = None
+    username: Optional[str] = Field(default=None, min_length=1, max_length=255)
+    password: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def require_an_identifier(self):
+        """A login needs to say who is logging in."""
+        if self.email is None and self.username is None:
+            raise ValueError("Provide an email or a username")
+        return self
+
+    @property
+    def identifier(self) -> str:
+        """The email if one was given, otherwise the username."""
+        return str(self.email or self.username)
+
+
+class AuthResponse(BaseModel):
+    """Returned by /register and /login: the token and the public user details."""
+
+    access_token: str
+    token_type: str = "bearer"
+    user: UserRead
