@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Calculator{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="/">Calculator</a>
+    <a href="/register">Register</a>
+    <a href="/login">Log in</a>
+    <button type="button" id="logout-button" hidden>Log out</button>
+  </nav>
+  <main class="card">
+    {% block content %}{% endblock %}
+    <p id="error-message" class="message error" role="alert"></p>
+    <p id="success-message" class="message success" role="status"></p>
+    <p id="welcome-message" class="message" role="status"></p>
+  </main>
+  <script src="/static/auth.js"></script>
+</body>
+</html>

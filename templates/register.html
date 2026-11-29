@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+<form id="register-form" novalidate>
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email">
+    <span id="email-error" class="field-error"></span>
+  </div>
+  <div class="field">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password">
+    <span id="password-error" class="field-error"></span>
+  </div>
+  <div class="field">
+    <label for="confirm-password">Confirm password</label>
+    <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password">
+    <span id="confirm-password-error" class="field-error"></span>
+  </div>
+  <button type="submit">Register</button>
+</form>
+<p class="hint">Already have an account? <a href="/login">Log in</a></p>
+{% endblock %}
