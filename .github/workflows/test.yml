@@ -9,7 +9,7 @@ on:
     branches: [main]
 
 env:
-  IMAGE_NAME: module12_is601   # must match your Docker Hub repository name
+  IMAGE_NAME: module13_is601   # must match your Docker Hub repository name
   TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fastapi_test
   DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fastapi_test
 
