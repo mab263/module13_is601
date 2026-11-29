@@ -15,6 +15,8 @@ from app.database import Base, engine
 from app.routers.users import router as users_router
 from app.routers.calculations import router as calculations_router
 from app.routers.auth import router as auth_router
+from fastapi.staticfiles import StaticFiles
+from app.routers.pages import router as pages_router
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
@@ -34,6 +36,8 @@ app = FastAPI(lifespan=lifespan)
 app.include_router(users_router)
 app.include_router(calculations_router)
 app.include_router(auth_router)
+app.mount("/static", StaticFiles(directory="static"), name="static")
+app.include_router(pages_router)
 
 @app.get("/health")
 def health():
