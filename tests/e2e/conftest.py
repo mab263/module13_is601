@@ -94,9 +94,9 @@ def live_server(database_engine):
         log.close()
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def e2e_browser():
-    """One Chromium for the whole run. Set HEADED=1 to watch it, SLOW_MO=300 to slow it down."""
+    """One Chromium per test module, closed before other test files start their own. Set HEADED=1 to watch it, SLOW_MO=300 to slow it down."""
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
             headless=os.getenv("HEADED") != "1",
