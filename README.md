@@ -1,233 +1,126 @@
-## 🔢 Module 12 – FastAPI User Authentication and Calculation API
+# 🔢 Module 13 – JWT Authentication, Front-End Integration, and CI/CD
 
-## 🗂️ Project Overview
+## 🛠️ Project Overview
 
-This project builds on the previous calculator API by adding user registration, login functionality, and full CRUD operations for calculations using FastAPI, SQLAlchemy, Pydantic, and PostgreSQL.
+This project is a web application built with FastAPI that implements user registration and login using JSON Web Token (JWT) authentication. It includes a front-end interface, automated end-to-end (E2E) testing with Playwright, and a CI/CD pipeline using GitHub Actions.
 
-The application allows users to register and log in securely, create calculations, retrieve saved calculations, update existing calculations, and delete calculations. It also includes automated integration tests and a CI/CD pipeline using GitHub Actions to test the application and publish a Docker image to Docker Hub.
+## 🖥️ Technologies Used
 
-## 💻 Technologies Used
+- Python 3.11
+- FastAPI
+- SQLAlchemy
+- PostgreSQL
+- Pydantic
+- JWT Authentication
+- Password Hashing
+- HTML, CSS, and JavaScript
+- Playwright
+- Pytest
+- Docker and Docker Compose
+- GitHub Actions
+- Docker Hub
 
-- **Python** – Main programming language
-- **FastAPI** – API framework
-- **SQLAlchemy** – Database models and operations
-- **Pydantic** – Request validation and response schemas
-- **PostgreSQL** – Relational database
-- **Pytest** – Automated testing
-- **Docker and Docker Compose** – Containerization and application deployment
-- **GitHub Actions** – Automated testing and CI/CD
-- **Docker Hub** – Container image repository
+## 🤖 Running the Application
 
+### 1. Clone the Repository
 
-## 🧩 Features
+Clone the repository and navigate to the project directory:
 
-### 1. User Endpoints
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd module13_is601
+```
 
-The application includes user registration and login functionality.
+### 2. Build and Start the Application
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/users/register` | Registers a new user |
-| POST | `/users/login` | Verifies user login credentials |
+Build the Docker containers and start the application:
 
-User passwords are hashed before being stored in the database. The login endpoint verifies the submitted password against the stored password hash. Pydantic schemas are used to validate user input and structure responses.
+```bash
+docker compose up --build -d
+```
 
-### 2. Calculation Endpoints (BREAD)
+Check that the containers are running:
 
-The application implements all five BREAD operations:
+```bash
+docker compose ps
+```
 
-| Operation | Method | Endpoint | Description |
-|---|---|---|---|
-| Browse | GET | `/calculations` | Retrieves calculations |
-| Read | GET | `/calculations/{calculation_id}` | Retrieves a specific calculation |
-| Edit | PUT | `/calculations/{calculation_id}` | Updates an existing calculation |
-| Add | POST | `/calculations` | Creates a new calculation |
-| Delete | DELETE | `/calculations/{calculation_id}` | Deletes a calculation |
+### 3. Access the Application
 
-The calculation endpoints use the existing `Calculation` SQLAlchemy model and the `CalculationCreate` and `CalculationRead` Pydantic schemas. Input validation and error handling help ensure that invalid requests are handled appropriately.
+Open your browser and navigate to:
 
-### 3. Additional Endpoints
+http://localhost:8000
 
-The application also includes the following endpoints:
+The FastAPI interactive API documentation is available at:
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Home page |
-| GET | `/health` | Health check |
-| POST | `/add` | Addition |
-| POST | `/subtract` | Subtraction |
-| POST | `/multiply` | Multiplication |
-| POST | `/divide` | Division |
+http://localhost:8000/docs
 
-## 🛠️ Getting Started
+### 4. Stop the Application
 
-### Prerequisites
-
-Make sure the following are installed:
-
-- Python
-- Docker Desktop
-- Docker Compose
-- Git
-
-### Running the Application
-
-1. Clone the repository:
-
-   ```bash
-   git clone <https://github.com/mab263/module12_is601>
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd module12_is601
-   ```
-
-3. Build and start the application using Docker Compose:
-
-   ```bash
-   docker compose up --build -d
-   ```
-
-4. Open the interactive API documentation in your browser:
-
-   [http://localhost:8000/docs](http://localhost:8000/docs)
-
-   The application can also be viewed using ReDoc:
-
-   [http://localhost:8000/redoc](http://localhost:8000/redoc)
-
-### Stopping the Application
-
-To stop the running containers, execute:
+To stop the containers, run:
 
 ```bash
 docker compose down
 ```
 
-## Running Integration Tests
+## 🔐 JWT Authentication
 
-The project uses Pytest to run automated tests for user authentication and calculation functionality.
+The application implements JWT-based authentication with user registration and login functionality.
 
-The integration tests use PostgreSQL through Docker Compose.
+Features include:
 
-To start the application and database:
+- User registration with validated input.
+- Password hashing before passwords are stored in the database.
+- User login with password verification.
+- JWT generation after successful authentication.
+- Pydantic schemas for request validation.
+- Client-side validation for registration and login forms.
+- JWT token handling for authenticated requests.
 
-```bash
-docker compose up -d
-```
+## 📝 Running Playwright E2E Tests
 
-To run the test suite:
+Playwright is used to automate browser-based end-to-end testing of the application.
 
-```bash
-docker compose exec web pytest -q
-```
+Make sure the Docker containers are running before executing the tests.
 
-The tests verify functionality such as:
-
-- User registration and login
-- Password hashing and verification
-- Database persistence
-- Creating and retrieving calculations
-- Updating and deleting calculations
-- Validation of invalid requests
-- Appropriate HTTP status codes and error responses
-
-To run the tests with additional output:
+Run all E2E tests:
 
 ```bash
-docker compose exec web pytest -v
+docker compose exec web pytest tests/e2e -v
 ```
 
-## 📝 Manual API Testing with OpenAPI
+Run the complete test suite:
 
-The application can be tested manually through the FastAPI interactive documentation.
+```bash
+docker compose exec web pytest
+```
 
-1. Start the application using Docker Compose.
-2. Navigate to [http://localhost:8000/docs](http://localhost:8000/docs).
-3. Expand the **users** section.
-4. Test `POST /users/register` to create a new user.
-5. Test `POST /users/login` to verify the user's credentials.
-6. Expand the **calculations** section.
-7. Test each of the five BREAD endpoints:
-   - POST to create a calculation.
-   - GET to retrieve calculations.
-   - GET by ID to retrieve a specific calculation.
-   - PUT to update an existing calculation.
-   - DELETE to remove a calculation.
-8. Review the responses and HTTP status codes to confirm that the endpoints work as expected.
+The E2E tests verify application functionality, including:
 
-## CI/CD Pipeline
+- User registration.
+- User login.
+- Form validation.
+- Invalid registration and login attempts.
+- Appropriate success and error messages.
 
-GitHub Actions is used to automate the testing and deployment process.
+## ⚙️ GitHub Actions CI/CD
+
+GitHub Actions automates the project's testing and Docker deployment workflow.
 
 The workflow:
 
-1. Checks out the project repository.
-2. Sets up the Python environment.
-3. Starts a PostgreSQL service for integration testing.
-4. Installs the required dependencies.
-5. Runs the automated test suite.
-6. Builds the Docker image.
-7. Pushes the image to Docker Hub after a successful workflow.
+1. Checks out the repository.
+2. Builds the application environment.
+3. Runs automated tests, including Playwright E2E tests.
+4. Builds the Docker image.
+5. Pushes the image to Docker Hub after successful testing.
 
-Docker Hub credentials are stored securely as GitHub repository secrets rather than being included in the project source code.
+To view workflow results, navigate to the Actions tab in the GitHub repository.
 
-The required secrets are:
+## 🐳 Docker Hub Repository
 
-- `DOCKERHUB_USERNAME`
-- `DOCKERHUB_TOKEN`
+[Docker Hub Repository Link](https://hub.docker.com/repository/docker/mab263/module13_is601/)
 
-The GitHub Actions workflow can be viewed under the **Actions** tab of the repository.
+## 🗂️ Git Project Repository
 
-## 🐳 Docker Hub
-
-The Docker image for this project is published to Docker Hub.
-
-**Docker Hub Repository:**  
-[https://hub.docker.com/r/mab263/module12_is601]
-
-To pull the image:
-
-```bash
-docker pull mab263/module12_is601:latest
-```
-
-## Project Structure
-
-```text
-module12_is601/
-│
-├── app/
-│   ├── routers/
-│   │   ├── __init__.py
-│   │   ├── users.py
-│   │   └── calculations.py
-│   ├── calculation_factory.py
-│   ├── database.py
-│   ├── models.py
-│   ├── schemas.py
-│   ├── security.py
-│   └── operations/
-│
-├── tests/
-│   ├── unit/
-│   └── integration/
-│
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-│
-├── main.py
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-└── README.md
-```
-
-## Conclusion
-
-This project expands the original calculator API into a more complete backend application by introducing user authentication, database persistence, and full calculation management through BREAD operations. It also demonstrates automated testing, containerization, and continuous integration and deployment using GitHub Actions and Docker Hub.
-
-This module establishes the backend functionality that will be extended with a front-end application in Module 13.
+[GitHub Repository Link](https://github.com/mab263/module13_is601)
