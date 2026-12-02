@@ -119,7 +119,7 @@ To view workflow results, navigate to the Actions tab in the GitHub repository.
 
 ## 🐳 Docker Hub Repository
 
-[Docker Hub Repository Link](https://hub.docker.com/repository/docker/mab263/module13_is601/)
+[Docker Hub Repository Link](https://hub.docker.com/r/mab263/module13_is601)
 
 ## 🗂️ Git Project Repository
 
